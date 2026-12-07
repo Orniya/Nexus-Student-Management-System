@@ -1,0 +1,15 @@
+import { Router } from "express";
+import * as c from "../controllers/studentController.js";
+import { authenticate } from "../middleware/authMiddleware.js";
+import { allowRoles } from "../middleware/roleMiddleware.js";
+import { validateStudent } from "../middleware/validateStudent.js";
+const r = Router();
+r.use(authenticate);
+r.get("/stats", allowRoles("admin"), c.stats);
+r.get("/", c.list);
+r.get("/:id", c.get);
+r.post("/", allowRoles("admin"), validateStudent(), c.create);
+r.put("/:id", allowRoles("admin"), validateStudent(), c.update);
+r.patch("/:id", allowRoles("admin"), validateStudent(true), c.patch);
+r.delete("/:id", allowRoles("admin"), c.remove);
+export default r;
